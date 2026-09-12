@@ -1,0 +1,39 @@
+{
+  "//": [
+    "Chequeo de tipos de la compilación del APK (APP_MOVIL=1).",
+    "",
+    "Esa compilación corre con pageExtensions ['movil.tsx'], así que las rutas",
+    "de la tienda no forman parte del enrutador y Next no genera sus tipos de",
+    "ruta. Type-chequearlas aquí falla por una razón falsa: el sitio web sí las",
+    "compila, y ahí es donde se verifican. Se quedan afuera las páginas de la",
+    "tienda, no los componentes ni la lógica de negocio, que el panel sí usa y",
+    "aquí se siguen chequeando enteros."
+  ],
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".next-movil/tsconfig.tsbuildinfo"
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-movil/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "src/app/cafes/**",
+    "src/app/caficultores/**",
+    "src/app/calendario/**",
+    "src/app/carrito/**",
+    "src/app/checkout/**",
+    "src/app/como-funciona/**",
+    "src/app/para-caficultores/**",
+    "src/app/page.tsx",
+    "src/app/layout.tsx",
+    "src/app/not-found.tsx",
+    "src/app/sitemap.ts",
+    "src/app/robots.ts"
+  ]
+}

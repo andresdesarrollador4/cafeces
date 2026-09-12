@@ -11,6 +11,7 @@
  */
 
 import type { Caficultor, Lote } from "./tipos";
+import { estaPublicado } from "./negocio";
 
 function enDias(dias: number): string {
   const f = new Date();
@@ -553,11 +554,9 @@ export function todosLosLotes(): Lote[] {
   return lotes;
 }
 
-/** Solo lo que puede mostrarse en catálogo: verificado y aún no despachado */
+/** Solo lo que puede mostrarse en catálogo. La regla vive en `negocio.ts`. */
 export function lotesPublicados(): Lote[] {
-  return lotes.filter(
-    (l) => l.carta.verificadoPor !== null && l.estado !== "borrador",
-  );
+  return lotes.filter(estaPublicado);
 }
 
 export function loteporSlug(slug: string): Lote | undefined {

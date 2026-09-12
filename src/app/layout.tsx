@@ -4,6 +4,7 @@ import "./globals.css";
 import { Encabezado } from "@/components/encabezado";
 import { Pie } from "@/components/pie";
 import { ProveedorCarrito } from "@/components/carrito/contexto";
+import { SoloSitio } from "@/components/solo-sitio";
 
 const display = Fraunces({
   variable: "--fuente-display",
@@ -48,9 +49,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ProveedorCarrito>
-          <Encabezado />
+          <SoloSitio>
+            <Encabezado />
+          </SoloSitio>
           <main className="flex-1">{children}</main>
-          <Pie />
+          <SoloSitio>
+            <Pie />
+          </SoloSitio>
         </ProveedorCarrito>
       </body>
     </html>

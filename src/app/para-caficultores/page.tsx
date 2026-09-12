@@ -145,6 +145,12 @@ export default function ParaCaficultores() {
               >
                 Qué cuesta
               </a>
+              <Link
+                href="/panel"
+                className="rounded-md border border-crema/30 px-6 py-3.5 text-crema transition-colors hover:border-cobre-claro hover:text-cobre-claro"
+              >
+                Ya vendo aquí: entrar al panel
+              </Link>
             </div>
           </div>
 

@@ -46,3 +46,33 @@ export function puntaje(valor: number): string {
     maximumFractionDigits: 1,
   });
 }
+
+/* -------------------------------------------------------------------------
+   Fechas en formularios
+
+   `<input type="date">` habla yyyy-mm-dd en hora local; el modelo guarda ISO.
+   Se convierte con getFullYear/getMonth/getDate y no con toISOString, porque
+   en Colombia (UTC-5) el corte de UTC cambiaría el día.
+   ------------------------------------------------------------------------- */
+
+/** ISO → "2026-09-20", listo para un input de fecha */
+export function valorFecha(iso: string): string {
+  const f = new Date(iso);
+  if (Number.isNaN(f.getTime())) return "";
+  const mes = String(f.getMonth() + 1).padStart(2, "0");
+  const dia = String(f.getDate()).padStart(2, "0");
+  return `${f.getFullYear()}-${mes}-${dia}`;
+}
+
+/** "2026-09-20" → ISO al mediodía local, como el resto de las fechas del modelo */
+export function desdeValorFecha(valor: string): string {
+  const [ano, mes, dia] = valor.split("-").map(Number);
+  if (!ano || !mes || !dia) return "";
+  return new Date(ano, mes - 1, dia, 12).toISOString();
+}
+
+/** ISO de hoy al mediodía local */
+export function hoyISO(): string {
+  const f = new Date();
+  return new Date(f.getFullYear(), f.getMonth(), f.getDate(), 12).toISOString();
+}

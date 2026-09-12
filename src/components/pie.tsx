@@ -32,6 +32,7 @@ const COLUMNAS = [
       { href: "/para-caficultores", texto: "Vender en CAFETEANDO" },
       { href: "/para-caficultores#servicios", texto: "Servicios de marca" },
       { href: "/para-caficultores#pago", texto: "Cómo y cuándo se paga" },
+      { href: "/panel", texto: "Entrar al panel" },
     ],
   },
 ];

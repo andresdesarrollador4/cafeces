@@ -118,6 +118,7 @@ export function Encabezado() {
             {[
               ...ENLACES,
               { href: "/para-caficultores", texto: "Soy caficultor" },
+              { href: "/panel", texto: "Entrar al panel" },
             ].map((e) => (
               <Link
                 key={e.href}

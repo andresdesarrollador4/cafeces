@@ -17,6 +17,8 @@ export type NivelCatalogo = "origen" | "reserva";
 /** Ciclo de vida de un lote — ARQUITECTURA-TECNICA.md, sección 5 */
 export type EstadoLote =
   | "borrador"
+  /** Enviado por el caficultor, esperando la verificación de la plataforma */
+  | "en_revision"
   | "verificado"
   | "preventa_abierta"
   | "preventa_cerrada"

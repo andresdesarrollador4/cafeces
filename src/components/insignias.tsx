@@ -109,6 +109,7 @@ export function InsigniaPuntaje({
 
 const ESTADOS: Record<Lote["estado"], { texto: string; clase: string }> = {
   borrador: { texto: "Borrador", clase: "bg-pergamino text-tinta-suave" },
+  en_revision: { texto: "En revisión", clase: "bg-oro-claro text-oro" },
   verificado: { texto: "Verificado", clase: "bg-hueso text-tostado" },
   preventa_abierta: { texto: "Preventa abierta", clase: "bg-cobre text-crema" },
   preventa_cerrada: {
